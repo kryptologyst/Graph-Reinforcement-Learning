@@ -1,0 +1,54 @@
+# Graph Reinforcement Learning Configuration
+
+# Environment settings
+environment:
+  name: "graph_maze"
+  grid_size: 5
+  goal_position: 24
+  max_steps: 100
+  reward_goal: 10.0
+  reward_step: -0.1
+  reward_collision: -1.0
+
+# Model settings
+model:
+  type: "gnn_dqn"  # Options: q_learning, dqn, gnn_dqn, gat_dqn
+  hidden_dim: 64
+  num_layers: 2
+  dropout: 0.1
+  use_edge_features: true
+  aggregation: "mean"  # Options: mean, max, sum, attention
+
+# Training settings
+training:
+  num_episodes: 1000
+  learning_rate: 0.001
+  gamma: 0.95
+  epsilon_start: 1.0
+  epsilon_end: 0.01
+  epsilon_decay: 0.995
+  batch_size: 32
+  buffer_size: 10000
+  target_update_freq: 100
+  gradient_clip: 1.0
+
+# Evaluation settings
+evaluation:
+  num_eval_episodes: 100
+  eval_frequency: 50
+  save_frequency: 100
+  metrics: ["success_rate", "episode_length", "cumulative_reward"]
+
+# Logging settings
+logging:
+  log_level: "INFO"
+  use_wandb: false
+  use_tensorboard: true
+  log_dir: "logs"
+  save_plots: true
+
+# Device settings
+device: "auto"  # Options: auto, cpu, cuda, mps
+
+# Random seed
+seed: 42
